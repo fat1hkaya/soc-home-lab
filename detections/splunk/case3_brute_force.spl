@@ -1,0 +1,13 @@
+```Case 3 - RDP Brute Force against AD | MITRE T1110```
+```Alert: Brute Force Tespit```
+
+```Sorgu 1 - Esik: 5 dakikada ayni hesap ve kaynak icin 5'ten fazla basarisiz oturum (4625)```
+index=wineventlog EventCode=4625
+| bin _time span=5m
+| stats count by TargetUserName, IpAddress, _time
+| where count > 5
+
+```Sorgu 2 - Korelasyon: basarisiz denemelerin ardindan ayni hesap icin basarili oturum (4624) geldi mi? 'Sadece deneme' ile gercek ihlali ayiran adim.```
+index=wineventlog (EventCode=4625 OR EventCode=4624)
+| where TargetUserName="Administrator"
+| table _time, EventCode, TargetUserName, IpAddress

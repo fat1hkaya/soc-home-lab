@@ -1,0 +1,7 @@
+```Case 2 - SQL Injection Login Bypass | MITRE T1190```
+```Alert: SOC-Auto-Block: JuiceShop - SQL Injection Login Attempt Detected```
+```On kosul: Nginx log_format'ina body="$request_body" eklenmeli; SQLi payload'i URL'de degil POST govdesinde gider.```
+index=juiceshop sourcetype=access_combined uri="/rest/user/login"
+| rex field=_raw "body=\"(?<request_body>[^\"]*)\""
+| regex request_body="(?i)('|--|\bOR\b\s+\d+\s*=\s*\d+|\bUNION\b.*\bSELECT\b)"
+| table _time, clientip, request_body, status

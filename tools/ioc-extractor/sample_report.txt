@@ -1,0 +1,8 @@
+Ornek tehdit raporu (kurgusal, test amacli)
+
+The malicious C2 server was observed at 45[.]33[.]32[.]156 and beaconed to hxxp://update-check(.)ru/gate.php.
+Phishing emails delivered a payload with SHA256 hash
+9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.
+For comparison, a legitimate cloud range example is 8.8.8.8 and the internal host 10.0.0.5 was not affected.
+Dropper MD5: 098f6bcd4621d373cade4e832627b4f6 (compromised build server).
+Contact page: example.org

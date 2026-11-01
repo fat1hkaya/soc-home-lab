@@ -1,0 +1,10 @@
+```Case 1 - Directory Scanning (Recon) | MITRE T1595.003```
+```Alert: SOC-Auto-Block: JuiceShop - Aggressive Directory Scanning Detected```
+```Mantik: Normal kullanici ayni sayfalari tekrar ister; tarama araci kisa surede cok sayida FARKLI endpoint dener. Metrik count degil dc(uri).```
+index=juiceshop sourcetype=access_combined
+| where NOT match(uri, "\.(jpg|jpeg|png|svg|css|js|ico|woff|woff2|gif|map)$")
+| where NOT match(uri, "^/socket\.io")
+| where NOT match(uri, "^/rest/user/whoami")
+| bin _time span=10s
+| stats count dc(uri) as unique_uris by clientip, _time
+| where count > 10 AND unique_uris > 8
